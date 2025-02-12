@@ -1,0 +1,218 @@
+{
+	"info": {
+		"_postman_id": "623c91c8-b098-4dff-9690-41ff8c5c4c51",
+		"name": "AutoTest_SNS",
+		"description": "Version: 1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "CreateTopic",
+			"item": [
+				{
+					"name": "OnlyTopicName",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Create Topics status\", function () {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"var schema = {\r",
+									"  \"$schema\": \"http://json-schema.org/draft-04/schema#\",\r",
+									"  \"type\": \"object\",\r",
+									"  \"properties\": {\r",
+									"    \"CreateTopicResponse\": {\r",
+									"      \"type\": \"object\",\r",
+									"      \"properties\": {\r",
+									"        \"CreateTopicResult\": {\r",
+									"          \"type\": \"object\",\r",
+									"          \"properties\": {\r",
+									"            \"TopicArn\": {\r",
+									"              \"pattern\": \"/arn:aws:sns:default:[a-f0-9\\-]{36}:[a-zA-Z0-9\\-_]+/\"\r",
+									"            }\r",
+									"          },\r",
+									"          \"required\": [\r",
+									"            \"TopicArn\"\r",
+									"          ]\r",
+									"        },\r",
+									"        \"ResponseMetadata\": {\r",
+									"          \"type\": \"object\",\r",
+									"          \"properties\": {\r",
+									"            \"RequestId\": {\r",
+									"              \"pattern\": \"[a-f0-9\\-]{36}\"\r",
+									"            }\r",
+									"          },\r",
+									"          \"required\": [\r",
+									"            \"RequestId\"\r",
+									"          ]\r",
+									"        }\r",
+									"      },\r",
+									"      \"required\": [\r",
+									"        \"CreateTopicResult\",\r",
+									"        \"ResponseMetadata\"\r",
+									"      ]\r",
+									"    }\r",
+									"  },\r",
+									"  \"required\": [\r",
+									"    \"CreateTopicResponse\"\r",
+									"  ]\r",
+									"};\r",
+									"var xmlAsJson = xml2Json(responseBody);\r",
+									"pm.test('Schema is valid', function() {\r",
+									"    pm.expect(tv4.validate(xmlAsJson, schema)).to.be.true;\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "awsv4",
+							"awsv4": [
+								{
+									"key": "region",
+									"value": "{{ENV_REGION}}",
+									"type": "string"
+								},
+								{
+									"key": "secretKey",
+									"value": "{{ENV_SECRETKEY}}",
+									"type": "string"
+								},
+								{
+									"key": "accessKey",
+									"value": "{{ENV_ACCESSKEY}}",
+									"type": "string"
+								},
+								{
+									"key": "service",
+									"value": "sns",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{ENV_SNS_HOST}}/?Action=CreateTopic&Name={{ENV_TOPIC_NAME}}",
+							"host": [
+								"{{ENV_SNS_HOST}}"
+							],
+							"path": [
+								""
+							],
+							"query": [
+								{
+									"key": "Action",
+									"value": "CreateTopic"
+								},
+								{
+									"key": "Name",
+									"value": "{{ENV_TOPIC_NAME}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "GetTestUserCredential",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const postRequest = {",
+							"  url: pm.environment.get(\"ENV_IAM_HOST\")+\"/iam/api/v1/login\",",
+							"  method: 'POST',",
+							"  header: {",
+							"    'Content-Type': 'application/json'",
+							"  },",
+							"  body: {",
+							"    mode: 'raw',",
+							"    raw: JSON.stringify({ account: pm.environment.get(\"ENV_ACCOUNT\"), password: pm.environment.get(\"ENV_PASSWORD\")})",
+							"  }",
+							"};",
+							"",
+							"pm.sendRequest(postRequest, function (err, response) {",
+							"    const resp = response.json();",
+							"    pm.environment.set(\"ENV_TOKEN\", resp.token)",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const resp = pm.response.json();",
+							"",
+							"pm.environment.set(\"ENV_ACCESSKEY\", resp.accessKey)",
+							"pm.environment.set(\"ENV_SECRETKEY\", resp.secretKey)"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{ENV_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{ENV_IAM_HOST}}/iam/api/v1/credential/project/{{ENV_PROJECT_ID}}",
+					"host": [
+						"{{ENV_IAM_HOST}}"
+					],
+					"path": [
+						"iam",
+						"api",
+						"v1",
+						"credential",
+						"project",
+						"{{ENV_PROJECT_ID}}"
+					]
+				},
+				"description": "取得Access/Secret Key"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}

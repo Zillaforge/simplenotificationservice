@@ -1,0 +1,97 @@
+version: 0.4.1
+kind: SimpleNotificationService
+simple_notification_service:
+  host: 0.0.0.0:8092
+  http_attributes:
+    access_control_allow:
+      origin: "*"
+      # credentials: "true"
+      # headers: "Origin, Content-Length, Content-Type, X-Asus-Mon-Token, Authorization"
+      # methods: "GET, POST, PUT, PATCH, DELETE, HEAD"
+      # expose_headers: "ETag"
+  logger:
+    system_log:
+      path: log/
+      mode: debug
+      max_size: 10
+      max_backups: 5
+      max_age: 10
+      compress: false
+      show_in_console: true
+  tls:
+    enable: false
+  arn:
+    prefix: arn
+    partition: aws
+    region: default
+  sns_certificate:
+    common_name: "pegasus"
+    organization: "ocis"
+    country: "taiwan"
+authentication:
+  # supported: myiam
+  service: myiam
+subscription:
+  supports: ["http", "https", "http-dynamic", "https-dynamic", "email", "email-json", "email-dynamic"]
+storage:
+  provider: mariadb
+  mariadb:
+    ip: pegasus-cloud-mariadb
+    port: 3306
+    account: root
+    password: password
+    name: sns
+    timeout: 5
+    max_open_conns: 150
+    conn_max_lifetime: 10
+    max_idle_conns: 150
+message_queue:
+  account: guest
+  password: guest
+  host: pegasus-cloud-rabbitmq:5672
+  manage_host: pegasus-cloud-rabbitmq:15672
+  timeout: 5
+  vhost: "/"
+  operation_connection_num: 2
+  consumer_connection_num: 1
+  channel_num: 2
+  replica_num: 0
+  sharding_num: 2
+policy:
+  topic_delivery_policy: >
+    {
+        "http": {
+            "defaultHealthyRetryPolicy": {
+                "minDelayTarget": 20,
+                "maxDelayTarget": 20,
+                "numRetries": 3,
+                "numMaxDelayRetries": 0,
+                "numNoDelayRetries": 0,
+                "numMinDelayRetries": 0,
+                "backoffFunction": "linear"
+            },
+        "disableSubscriptionOverrides": false
+        }
+    }
+  subscription_delivery_policy: >
+    {
+      "healthyRetryPolicy": {
+        "minDelayTarget": 20,
+        "maxDelayTarget": 20,
+        "numRetries": 3,
+        "numMaxDelayRetries": 0,
+        "numNoDelayRetries": 0,
+        "numMinDelayRetries": 0,
+        "backoffFunction": "linear"
+      },
+      "throttlePolicy": null,
+      "guaranteed": false
+    }
+services:
+- name: myiam
+  kind: iam
+  hosts: 
+  - pegasus-cloud-iamserver:5051
+  tls:
+    enable: false
+    cert_path: /root/server-csr/IAM.pem

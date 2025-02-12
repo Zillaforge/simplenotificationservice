@@ -1,0 +1,11 @@
+basePath: /sns/api/v1
+host: 0.0.0.0:8099
+info:
+  description: Simple Notification Service 以 Portal 需求列出其需要的 Restful API，Response
+    以 Json 格式呈現
+  title: Simple Notification Service RESTful API.
+  version: 0.0.1
+paths: {}
+schemes:
+- http
+swagger: "2.0"

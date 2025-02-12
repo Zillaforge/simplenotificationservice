@@ -1,0 +1,134 @@
+version: 0.4.1
+kind: SimpleNotificationService
+simple_notification_service:
+  host: 0.0.0.0:8091
+  host_domain_name: "http://pegasus-cloud-snsserver:8092"
+  http_attributes:
+    access_control_allow:
+      origin: "*"
+      # credentials: "true"
+      # headers: "Origin, Content-Length, Content-Type, X-Asus-Mon-Token, Authorization"
+      # methods: "GET, POST, PUT, PATCH, DELETE, HEAD"
+      # expose_headers: "ETag"
+  logger:
+    system_log:
+      path: log
+      mode: debug
+      max_size: 10
+      max_backups: 5
+      max_age: 10
+      compress: false
+      show_in_console: true
+  tls:
+    enable: false
+  arn:
+    prefix: arn
+    partition: aws
+    region: default
+  sns_certificate:
+    common_name: "pegasus"
+    organization: "ocis"
+    country: "taiwan"
+authentication:
+  # supported: myiam
+  service: myiam
+# s3: 
+#   host: http://10.78.26.112:8088
+#   region: default
+#   access: "N8U48Y7UJ6Q9YLG8DOGWAKGB"
+#   secret: "8PGPPghznsGSiJQik6kI934wIGAZoptJn1nmHW9r"
+#   default_template_path: cloud-infra-ddt
+subscription:
+  supports: ["http", "https", "http-dynamic", "https-dynamic", "email", "email-json", "email-dynamic"]
+  constants: 
+    sender_mail: "pegasus@wiser-cloud.bychen81.com"
+    sender_display_name: "Pegasus Notifications"
+    publish_mail_subject: "Pegasus Notification Message"
+    confirm_mail_subject: "Pegasus Notification - Subscription Confirmation"
+    opt_out_mail: "sns-opt-out@asus.com"
+    support_url: "pegasus@asus.com"
+  configurations:
+    - protocol: http
+    - protocol: https
+    - protocol: http-dynamic
+    - protocol: https-dynamic
+    - protocol: email-json
+      host: wiser-cloud.bychen81.com:2005
+      username: pegasus
+      password: password
+      tls: true
+      insecure: true
+    - protocol: email
+      host: wiser-cloud.bychen81.com:2005
+      username: pegasus
+      password: password
+      tls: true
+      insecure: true
+    - protocol: email-dynamic
+      host: wiser-cloud.bychen81.com:2005
+      username: pegasus
+      password: password
+      tls: true
+      insecure: true
+storage:
+  provider: mariadb
+  mariadb:
+    ip: pegasus-cloud-mariadb
+    port: 3306
+    account: root
+    password: password
+    name: sns
+    timeout: 5
+    max_open_conns: 150
+    conn_max_lifetime: 10
+    max_idle_conns: 150
+message_queue:
+  account: guest
+  password: guest
+  host: pegasus-cloud-rabbitmq:5672
+  manage_host: pegasus-cloud-rabbitmq:15672
+  timeout: 5
+  vhost: "/"
+  operation_connection_num: 2
+  consumer_connection_num: 1
+  channel_num: 2
+  replica_num: 0
+  sharding_num: 2
+policy:
+  topic_delivery_policy: >
+    {
+        "http": {
+            "defaultHealthyRetryPolicy": {
+                "minDelayTarget": 20,
+                "maxDelayTarget": 20,
+                "numRetries": 3,
+                "numMaxDelayRetries": 0,
+                "numNoDelayRetries": 0,
+                "numMinDelayRetries": 0,
+                "backoffFunction": "linear"
+            },
+        "disableSubscriptionOverrides": false
+        }
+    }
+  subscription_delivery_policy: >
+    {
+      "healthyRetryPolicy": {
+        "minDelayTarget": 20,
+        "maxDelayTarget": 20,
+        "numRetries": 3,
+        "numMaxDelayRetries": 0,
+        "numNoDelayRetries": 0,
+        "numMinDelayRetries": 0,
+        "backoffFunction": "linear"
+      },
+      "throttlePolicy": null,
+      "guaranteed": false
+    }
+services:
+- name: myiam
+  kind: iam
+  hosts: 
+  - pegasus-cloud-iamserver:5051
+  tls:
+    enable: false
+    cert_path: /root/server-csr/IAM.pem

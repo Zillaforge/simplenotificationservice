@@ -1,0 +1,1 @@
+【通知】 Cloud Infra的 {{.user.displayName}}帳號已啟用

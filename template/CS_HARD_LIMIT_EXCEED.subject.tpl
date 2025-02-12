@@ -1,0 +1,1 @@
+【通知】 專案 {{ .project.displayName }}的使用容量已經超過上限
