@@ -1,6 +1,6 @@
 %define RPM_BUILD_ROOT _topdir
 %define Name SimpleNotificationService
-%define Version 0.4.1
+%define Version 0.4.2
 %define Release 1
 %define BuildRoot %{_topdir}/BUILDROOT/%{Name}-%{Version}-%{Release}.x86_64
 %define Group pegasus

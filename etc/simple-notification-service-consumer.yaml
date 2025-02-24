@@ -1,4 +1,4 @@
-version: 0.4.1
+version: 0.4.2
 kind: SimpleNotificationService
 simple_notification_service:
   host: 0.0.0.0:8091

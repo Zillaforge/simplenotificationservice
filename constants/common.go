@@ -2,7 +2,7 @@ package constants
 
 const (
 	Kind                   = "SimpleNotificationService"
-	Version                = "0.4.1"
+	Version                = "0.4.2"
 	APIPrefix              = "/sns/api/"
 	APIVersion             = "v1"
 	ConfigPath             = "/etc/ASUS"
