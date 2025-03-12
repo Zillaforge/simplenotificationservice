@@ -9,6 +9,7 @@ PREVERSION ?= 0.4.2
 VERSION ?= $(shell cat VERSION)
 PWD := $(shell pwd)
 GO_PROXY ?= "https://proxy.golang.org,http://proxy.pegasus-cloud.com:8078"
+OS?=ubuntu
 
 # Release Mode could be dev or prod,
 # dev: default, will add commit id to version
