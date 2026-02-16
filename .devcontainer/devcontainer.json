@@ -56,6 +56,9 @@
 		"GOPROXY": "https://proxy.golang.org,http://goproxy:8078",
 		"GOSUMDB": "off"
 	},
+	"remoteEnv": {
+		"HOST_PROJECT_PATH": "${localWorkspaceFolder}"
+	},
 	"runArgs": [
 		"--network=proxy-network",
 		// "--network=pegasus-cloud-network"
@@ -66,6 +69,11 @@
 			"target": "/go",
 			"type": "volume"
 		},
+		{
+			"source": "/var/run/docker.sock",
+			"target": "/var/run/docker.sock",
+			"type": "bind"
+		}
 	],
 	"initializeCommand": "docker volume create  vscocde-golang-devcontainer"
 }

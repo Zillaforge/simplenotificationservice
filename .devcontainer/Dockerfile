@@ -25,7 +25,7 @@ RUN go install github.com/ramya-rao-a/go-outline@v0.0.0-20210608161538-9736a4bde
 
 ARG GO_ARCH
 RUN if [ "${GO_ARCH}" == "alpine" ]; then \
-        apk add zsh-vcs make libc6-compat; \
+        apk add zsh-vcs make libc6-compat docker-cli docker-cli-compose; \
     fi
 
 RUN sh -c "$(wget -O- https://github.com/deluan/zsh-in-docker/releases/download/v1.2.1/zsh-in-docker.sh)" -- \

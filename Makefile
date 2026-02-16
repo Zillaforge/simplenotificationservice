@@ -7,7 +7,8 @@ ARCH ?= $(shell uname -m | sed 's/x86_64/amd64/' | sed 's/aarch64/arm64/')
 GOVERSION ?= 1.22.4
 PREVERSION ?= 0.4.2
 VERSION ?= $(shell cat VERSION)
-PWD := $(shell pwd)
+LOCAL_PWD := $(shell pwd)
+HOST_PWD := $(or $(HOST_PROJECT_PATH),$(LOCAL_PWD))
 GO_PROXY ?= "https://proxy.golang.org,http://proxy.pegasus-cloud.com:8078"
 OS?=ubuntu
 
@@ -46,19 +47,19 @@ endif
 .PHONY: set-version
 set-version:
 	@echo "Set Version $(RELEASE_VERSION)"
-	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(PWD)/build/SimpleNotificationService.spec
-	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(PWD)/constants/common.go
-	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(PWD)/main.go
-	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(PWD)/etc/simple-notification-service-server.yaml
-	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(PWD)/etc/simple-notification-service-consumer.yaml
-	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(PWD)/Makefile
+	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(LOCAL_PWD)/build/SimpleNotificationService.spec
+	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(LOCAL_PWD)/constants/common.go
+	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(LOCAL_PWD)/main.go
+	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(LOCAL_PWD)/etc/simple-notification-service-server.yaml
+	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(LOCAL_PWD)/etc/simple-notification-service-consumer.yaml
+	@$(sed) -e'/$(PREVERSION)/{s//$(RELEASE_VERSION)/;:b' -e'n;bb' -e\}  $(LOCAL_PWD)/Makefile
 
 .PHONY: release
 release: 
 	@make set-version
 	@mkdir -p tmp
 	@rm -rf tmp/$(OS)
-	@docker run --name build-env -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(PWD):$(WORK_PATH) -w $(WORK_PATH) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make OS=$(OS) build
+	@docker run --name build-env -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(HOST_PWD):$(WORK_PATH) -w $(WORK_PATH) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make OS=$(OS) build
 	@docker rm -f build-env
 	@mkdir tmp/$(OS)
 	@mv tmp/$(PROJECT)* tmp/$(OS)
@@ -68,7 +69,7 @@ release-image:
 	@make set-version
 	@rm -rf build/scratch_image/tmp
 	@rm -rf tmp/container
-	@docker run --rm --name build-env -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(PWD):/home $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
+	@docker run --rm --name build-env -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(HOST_PWD):/home $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
 	@mkdir -p tmp/container
 	@docker build -t ociscloud/$(IMAGE_NAME):$(RELEASE_VERSION) build/scratch_image/ --no-cache
 
@@ -99,7 +100,7 @@ start-dev-env:
 	
 .PHONY: start-dev-service
 start-dev-service: docker-compose/service/docker-compose.*.yaml
-	@for f in $^; do ARCH=$(ARCH) COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-service" up -d --no-recreate || true ; done
+	@for f in $^; do ARCH=$(ARCH) PWD=$(HOST_PWD) COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-service" up -d --no-recreate || true ; done
 
 .PHONY: start-dev-system
 start-dev-system: docker-compose/system/docker-compose.*.yaml
