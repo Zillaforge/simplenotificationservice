@@ -3,7 +3,7 @@ PROJECT ?= SimpleNotificationService
 ABBR ?= sns
 IMAGE_NAME ?= simple-notification-service
 WORK_PATH ?= /home/simplenotificationservice
-ARCH ?= amd64
+ARCH ?= $(shell uname -m | sed 's/x86_64/amd64/' | sed 's/aarch64/arm64/')
 GOVERSION ?= 1.22.4
 PREVERSION ?= 0.4.2
 VERSION ?= $(shell cat VERSION)
@@ -84,7 +84,8 @@ push-image:
 
 .PHONY: start-server
 start-server:
-	@go run main.go -c etc/simple-notification-service-server.yaml server serve
+	@go run main.go -c docker-compose/etc/sns-server.yaml server serve
+# 	@go run main.go -c etc/simple-notification-service-server.yaml server serve
 
 .PHONY: start-consumer
 start-consumer:
@@ -98,15 +99,15 @@ start-dev-env:
 	
 .PHONY: start-dev-service
 start-dev-service: docker-compose/service/docker-compose.*.yaml
-	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-service" up -d; done
+	@for f in $^; do ARCH=$(ARCH) COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-service" up -d --no-recreate || true ; done
 
 .PHONY: start-dev-system
 start-dev-system: docker-compose/system/docker-compose.*.yaml
-	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d; done
+	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d --no-recreate || true ; done
 
 .PHONY: start-dev-persistent
 start-dev-persistent: docker-compose/persistent/docker-compose.*.yaml
-	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d; done
+	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d --no-recreate --no-start || true ; done
 
 .PHONY: stop-dev-env # Stop and Remove current service only
 stop-dev-env:

@@ -1,0 +1,49 @@
+services:
+  pegasus-cloud-snsserver:
+    profiles:
+      - ${SNS_SERVER_DISABLE:-}
+    image: golang:1.22.4-alpine
+    container_name: sns-server
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.103.0
+    working_dir: /home/${SNS_FOLDER_NAME}
+    environment:
+      - GOPROXY=${GOPROXY}
+    volumes:
+      - ${PWD}/..:/home
+      - ${PWD}/docker-compose/etc/sns-server.yaml:/mnt/sns-server.yaml
+    entrypoint:
+      - "sh"
+      - "-c"
+      - |-
+        apk add make libc6-compat && \
+        rm -rf tmp/* && \
+        make RELEASE_MODE=prod go-build && \
+        cp tmp/* /SimpleNotificationService && \
+        /SimpleNotificationService -c /mnt/sns-server.yaml server serve
+    ports:
+      - "8091:8091" # http consumer
+      - "8092:8092" # http server
+
+  pegasus-cloud-snsserver-release:
+    profiles:
+      - ${SNS_RELEASE_DISABLE:-}
+    image: ociscloud/simple-notification-service:0.4.2
+    tty: true
+    container_name: sns-server-release
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.103.1
+    volumes:
+      - ${PWD}/docker-compose/etc/sns-server.yaml:/mnt/sns-server.yaml
+    command: ["-c","/mnt/sns-server.yaml","server","serve"]
+    ports:
+      - "8091:8091" # http consumer
+      - "8092:8092" # http server
+    restart: on-failure
+
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network

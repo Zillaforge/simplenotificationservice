@@ -15,5 +15,5 @@ do
     cp ${pkg} ${lPath}
 done
 
-cp /lib/x86_64-linux-gnu/libresolv.so.2 $TMP_LINK_FILES/lib/x86_64-linux-gnu/libresolv.so.2
-cp /lib/x86_64-linux-gnu/libnss_dns.so.2 $TMP_LINK_FILES/lib/x86_64-linux-gnu/libnss_dns.so.2
+cp /lib/$(uname -m)-linux-gnu/libresolv.so.2 $TMP_LINK_FILES/lib/$(uname -m)-linux-gnu/libresolv.so.2
+cp /lib/$(uname -m)-linux-gnu/libnss_dns.so.2 $TMP_LINK_FILES/lib/$(uname -m)-linux-gnu/libnss_dns.so.2
