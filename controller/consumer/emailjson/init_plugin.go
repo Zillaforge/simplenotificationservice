@@ -3,7 +3,7 @@ package emailjson
 import (
 	smtpMod "SimpleNotificationService/modules/smtp"
 
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 func (m *EmailJSON) InitPlugin() bool {

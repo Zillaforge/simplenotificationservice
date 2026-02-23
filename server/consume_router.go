@@ -5,7 +5,7 @@ import (
 	"SimpleNotificationService/modules/msgqueue"
 	modSub "SimpleNotificationService/modules/subscription"
 
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/common"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/common"
 )
 
 func consumerEngine() func(common.Headers, common.Body) error {

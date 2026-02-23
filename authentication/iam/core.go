@@ -3,7 +3,7 @@ package iam
 import (
 	"SimpleNotificationService/services"
 
-	"pegasus-cloud.com/aes/pegasusiamclient/iam"
+	"github.com/Zillaforge/pegasusiamclient/iam"
 )
 
 var (

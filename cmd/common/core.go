@@ -6,8 +6,8 @@ import (
 	"os"
 	"path/filepath"
 
-	kitCfg "pegasus-cloud.com/aes/toolkits/configs"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	kitCfg "github.com/Zillaforge/toolkits/configs"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 type YamlConfig struct {

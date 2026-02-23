@@ -4,10 +4,10 @@ import (
 	cnt "SimpleNotificationService/constants"
 
 	"go.uber.org/zap"
-	mq "pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue"
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/rabbitmq"
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/rabbitmq/core"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	mq "github.com/Zillaforge/pegasusmsgqueueclient/msgqueue"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/rabbitmq"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/rabbitmq/core"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 var _handler mq.Handler

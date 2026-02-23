@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/common"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/common"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 func (r *RMQCore) GetShardingQueue() (queues []*common.Queue, err error) {

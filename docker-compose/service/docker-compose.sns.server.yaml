@@ -29,7 +29,7 @@ services:
   pegasus-cloud-snsserver-release:
     profiles:
       - ${SNS_RELEASE_DISABLE:-}
-    image: ociscloud/simple-notification-service:0.4.2
+    image: ${OWNER}/simple-notification-service:0.4.2
     tty: true
     container_name: sns-server-release
     networks:

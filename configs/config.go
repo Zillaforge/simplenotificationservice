@@ -1,8 +1,8 @@
 package configs
 
 import (
-	kitCfg "pegasus-cloud.com/aes/toolkits/configs"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	kitCfg "github.com/Zillaforge/toolkits/configs"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 const (

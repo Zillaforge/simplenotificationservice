@@ -5,9 +5,9 @@ import (
 	"fmt"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/common"
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/rabbitmq"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/common"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/rabbitmq"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 func SetupConsumer() {

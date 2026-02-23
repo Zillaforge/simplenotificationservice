@@ -3,7 +3,7 @@ package common
 import (
 	"context"
 
-	"pegasus-cloud.com/aes/pegasusiamclient/pb"
+	"github.com/Zillaforge/pegasusiamclient/pb"
 )
 
 type SenderInput struct {

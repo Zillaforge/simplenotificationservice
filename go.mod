@@ -4,6 +4,9 @@ go 1.22.4
 
 require (
 	github.com/Masterminds/sprig/v3 v3.2.3
+	github.com/Zillaforge/pegasusiamclient v1.8.3
+	github.com/Zillaforge/pegasusmsgqueueclient v1.5.0
+	github.com/Zillaforge/toolkits v0.4.5
 	github.com/dustin/go-humanize v1.0.1
 	github.com/gin-gonic/gin v1.10.0
 	github.com/go-gormigrate/gormigrate/v2 v2.0.2
@@ -18,9 +21,6 @@ require (
 	gorm.io/datatypes v1.2.1
 	gorm.io/driver/mysql v1.5.6
 	gorm.io/gorm v1.25.10
-	pegasus-cloud.com/aes/pegasusiamclient v1.8.3
-	pegasus-cloud.com/aes/pegasusmsgqueueclient v1.5.0
-	pegasus-cloud.com/aes/toolkits v0.4.5
 )
 
 require (

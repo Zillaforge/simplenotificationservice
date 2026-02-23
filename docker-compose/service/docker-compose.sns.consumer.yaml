@@ -28,7 +28,7 @@ services:
   pegasus-cloud-snsconsumer-release:
     profiles:
       - ${SNS_CONSUMER_RELEASE_DISABLE:-}
-    image: ociscloud/simple-notification-service:0.4.2
+    image: ${OWNER}/simple-notification-service:0.4.2
     tty: true
     container_name: sns-consumer-release
     networks:

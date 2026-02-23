@@ -8,8 +8,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
 	"gorm.io/datatypes"
-	"pegasus-cloud.com/aes/toolkits/mviper"
-	tests "pegasus-cloud.com/aes/toolkits/testing"
+	"github.com/Zillaforge/toolkits/mviper"
+	tests "github.com/Zillaforge/toolkits/testing"
 )
 
 type mockGetSubscriptionAttributes struct {

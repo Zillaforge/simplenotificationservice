@@ -14,8 +14,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/suite"
-	"pegasus-cloud.com/aes/toolkits/mviper"
-	tests "pegasus-cloud.com/aes/toolkits/testing"
+	"github.com/Zillaforge/toolkits/mviper"
+	tests "github.com/Zillaforge/toolkits/testing"
 )
 
 type mockListTagsForResource struct {

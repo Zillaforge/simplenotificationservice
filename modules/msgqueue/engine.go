@@ -1,6 +1,6 @@
 package msgqueue
 
-import "pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/common"
+import "github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/common"
 
 type Engine struct {
 	RouterGroup

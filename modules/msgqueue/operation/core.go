@@ -3,7 +3,7 @@ package operation
 import (
 	"encoding/json"
 
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/common"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/common"
 )
 
 const (

@@ -5,8 +5,8 @@ import (
 	"fmt"
 
 	"go.uber.org/zap"
-	protos "pegasus-cloud.com/aes/pegasusiamclient/pb"
-	"pegasus-cloud.com/aes/toolkits/awsv4"
+	protos "github.com/Zillaforge/pegasusiamclient/pb"
+	"github.com/Zillaforge/toolkits/awsv4"
 )
 
 // GetCredential returns a common.Credential structure if user is exist in iam service by access key

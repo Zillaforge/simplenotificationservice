@@ -19,7 +19,7 @@ import (
 	"SimpleNotificationService/utility/arn"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 func StartConsumer() {

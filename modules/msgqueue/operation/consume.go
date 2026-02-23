@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/common"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/common"
 )
 
 func (r *RMQCore) Consume(id int, queueName string, msgsFunc func(common.Headers, common.Body) error) {

@@ -4,7 +4,7 @@ import (
 	"SimpleNotificationService/authentication/common"
 
 	"go.uber.org/zap"
-	protos "pegasus-cloud.com/aes/pegasusiamclient/pb"
+	protos "github.com/Zillaforge/pegasusiamclient/pb"
 )
 
 func (h *Handler) GetUser(input *common.GetUserInput) (output *common.GetUserOutput, err error) {

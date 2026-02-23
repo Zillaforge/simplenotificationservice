@@ -8,7 +8,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/suite"
-	tests "pegasus-cloud.com/aes/toolkits/testing"
+	tests "github.com/Zillaforge/toolkits/testing"
 )
 
 type mockSNSUrlParser struct {

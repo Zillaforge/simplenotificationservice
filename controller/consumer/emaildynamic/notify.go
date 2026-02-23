@@ -16,7 +16,7 @@ import (
 	"time"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 // Notify should input endpoint using message attribute with key '_endpoints' and data type 'String.Array'

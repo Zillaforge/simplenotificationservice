@@ -5,7 +5,7 @@ import (
 	"errors"
 
 	"go.uber.org/zap"
-	protos "pegasus-cloud.com/aes/pegasusiamclient/pb"
+	protos "github.com/Zillaforge/pegasusiamclient/pb"
 )
 
 // CheckProjectExist returns a error with nil is project exist

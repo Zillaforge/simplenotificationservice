@@ -9,8 +9,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/toolkits/awsv4"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/awsv4"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 // RequestVerification ...

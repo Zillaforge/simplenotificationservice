@@ -11,7 +11,7 @@ import (
 
 	"SimpleNotificationService/utility/request/binding"
 
-	tests "pegasus-cloud.com/aes/toolkits/testing"
+	tests "github.com/Zillaforge/toolkits/testing"
 
 	"github.com/stretchr/testify/assert"
 )

@@ -1,4 +1,4 @@
-OWNER ?= ociscloud
+OWNER ?= Zillaforge
 PROJECT ?= SimpleNotificationService
 ABBR ?= sns
 IMAGE_NAME ?= simple-notification-service
@@ -9,7 +9,7 @@ PREVERSION ?= 0.4.2
 VERSION ?= $(shell cat VERSION)
 LOCAL_PWD := $(shell pwd)
 HOST_PWD := $(or $(HOST_PROJECT_PATH),$(LOCAL_PWD))
-GO_PROXY ?= "https://proxy.golang.org,http://proxy.pegasus-cloud.com:8078"
+# GO_PROXY ?= "https://proxy.golang.org,http://proxy.pegasus-cloud.com:8078"
 OS?=ubuntu
 
 # Release Mode could be dev or prod,
@@ -59,7 +59,7 @@ release:
 	@make set-version
 	@mkdir -p tmp
 	@rm -rf tmp/$(OS)
-	@docker run --name build-env -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(HOST_PWD):$(WORK_PATH) -w $(WORK_PATH) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make OS=$(OS) build
+	@docker run --name build-env -v $(HOST_PWD):$(WORK_PATH) -w $(WORK_PATH) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make OS=$(OS) build
 	@docker rm -f build-env
 	@mkdir tmp/$(OS)
 	@mv tmp/$(PROJECT)* tmp/$(OS)
@@ -69,18 +69,18 @@ release-image:
 	@make set-version
 	@rm -rf build/scratch_image/tmp
 	@rm -rf tmp/container
-	@docker run --rm --name build-env -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(HOST_PWD):/home $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
+	@docker run --rm --name build-env -v $(HOST_PWD):/home $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
 	@mkdir -p tmp/container
-	@docker build -t ociscloud/$(IMAGE_NAME):$(RELEASE_VERSION) build/scratch_image/ --no-cache
+	@docker build -t $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION) build/scratch_image/ --no-cache
 
 .PHONY: push-image
 push-image:
-	@echo "Check Image ociscloud/$(IMAGE_NAME):$(RELEASE_VERSION)"
-	@docker image inspect ociscloud/$(IMAGE_NAME):$(RELEASE_VERSION) --format="image existed"
+	@echo "Check Image $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION)"
+	@docker image inspect $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION) --format="image existed"
 	@echo "Push Image"
 	@docker logout
 	@docker login -u ociscloud --password-stdin <<< "DOCKER HUB KEY"
-	@docker image push ociscloud/$(IMAGE_NAME):$(RELEASE_VERSION)
+	@docker image push $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION)
 	@docker logout
 
 .PHONY: start-server
